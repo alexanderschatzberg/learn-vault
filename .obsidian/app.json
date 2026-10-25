@@ -1,0 +1,6 @@
+{
+  "showUnsupportedFiles": true,
+  "newLinkFormat": "shortest",
+  "alwaysUpdateLinks": true,
+  "userIgnoreFilters": ["README.md", "CLAUDE.md", "NOTICE", "LICENSE"]
+}

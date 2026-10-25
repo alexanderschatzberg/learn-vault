@@ -1,0 +1,11 @@
+{
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "colorGroups": [
+    { "query": "path:graph", "color": { "a": 1, "rgb": 5025616 } },
+    { "query": "path:sessions", "color": { "a": 1, "rgb": 14701138 } },
+    { "query": "path:topics", "color": { "a": 1, "rgb": 9662683 } }
+  ]
+}

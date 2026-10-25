@@ -1,0 +1,23 @@
+learn-vault
+Copyright (C) 2026 Alexander Schatzberg
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, version 3. See LICENSE.
+
+This project contains material adapted from LearnHarness
+(https://github.com/amosblomqvist/learnharness), Copyright (C) Amos Blomqvist,
+licensed under the GNU Affero General Public License v3.0 only. Adapted from
+LearnHarness commit 51c3ea0fdecc65d58b5c785cc13f456cdd750876.
+
+Adapted files:
+- .claude/skills/learn/method/*.md — from src/agent/system-prompt.md and
+  src/agent/prompts/{prober,teacher,shared}/*.md
+- .claude/skills/practice/method/10-doctrine.md — from
+  src/agent/prompts/practice/10-doctrine.md
+- .claude/skills/practice/method/00-base.md — from
+  src/agent/prompts/practice/00-base.md
+
+Changes: rewritten for Claude Code and plain-markdown notes (app tool names and
+UI mechanics replaced with chat and file equivalents), learner references made
+gender-neutral, sections reorganized, and vault note-writing rules added.
