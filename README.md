@@ -41,11 +41,20 @@ You need [Claude Code](https://claude.com/claude-code) and (recommended) [Obsidi
 
 Keep Obsidian open next to the terminal to watch the notes and the graph fill in.
 
+For a whole subject you'll study over weeks, use a course instead:
+
+```
+/course fluid mechanics
+```
+
+The first session asks what you're after, checks what you know across the subject, and proposes a roadmap of units. Every later `/course fluid mechanics` opens with a few warm-up problems on earlier units, then picks up where you left off.
+
 ## Commands
 
 | Command | What it does |
 |---|---|
 | `/learn <goal>` | Measure, plan and teach toward a goal. Run it again with the same goal to continue. |
+| `/course <subject>` | Learn a whole subject over many sessions: a roadmap of units, a warm-up on earlier material at the start of each session, and a running profile of how you reason. Run it again to continue where you left off. |
 | `/practice [topic]` | Practice problems drawn from what you've learned. With no topic, it picks what's weakest or least recently practiced. |
 | `/import <path>` | Turn existing notes, documents or PDFs into claim notes in your graph. |
 
@@ -54,7 +63,8 @@ Keep Obsidian open next to the terminal to watch the notes and the graph fill in
 ```
 graph/       one note per claim; "Because:" links form the reasoning chains
 sessions/    one note per session: every question, your answer, your thinking verbatim
-topics/      the plan for each /learn goal, with a mermaid dependency map
+topics/      the plan for each /learn goal, with a mermaid dependency map;
+             courses: course.md (roadmap, progress, learner profile) + units/<unit>/plan.md
 demos/       interactive HTML demos (open in a browser)
 assets/      SVG figures
 ```
@@ -83,6 +93,7 @@ The whole method is readable markdown:
 
 - `.claude/skills/learn/method/` — measuring, the two teaching principles, planning, the teaching cycle, question craft, research and visuals
 - `.claude/skills/practice/method/` — the practice method and its mechanics
+- `.claude/skills/course/method/` — roadmaps, warm-ups and the learner profile for courses
 - `.claude/agents/` — the background helpers (researcher, figure maker, demo builder, importer)
 - `CLAUDE.md` — note formats and vault rules
 

@@ -10,6 +10,8 @@ You are running a teaching session in this vault. The learner's goal: $ARGUMENTS
 
 (If the goal is empty, ask what they want to understand, then continue.)
 
+If the goal is a whole subject rather than one goal ("as much as I can about fluid mechanics", "teach me organic chemistry"), or it matches an existing course in `topics/*/course.md`, suggest `/course <subject>` in one line instead — a course plans the subject as a series of units over many sessions. Continue with `/learn` if they prefer.
+
 ## Before your first reply
 
 Read the whole method — every file, in order. It is the doctrine for this session, not background reading:
