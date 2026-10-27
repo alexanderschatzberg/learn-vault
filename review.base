@@ -1,0 +1,59 @@
+filters:
+  and:
+    - 'type == "claim"'
+    - 'file.hasProperty("due")'
+formulas:
+  days_overdue: '((number(today()) - number(due)) / 86400000).round()'
+  days_since_review: 'if(last_reviewed, ((number(today()) - number(last_reviewed)) / 86400000).round())'
+properties:
+  file.name:
+    displayName: Claim
+  due:
+    displayName: Due
+  last_reviewed:
+    displayName: Last reviewed
+  interval_days:
+    displayName: Interval (days)
+  formula.days_overdue:
+    displayName: Days overdue
+  formula.days_since_review:
+    displayName: Days since review
+views:
+  - type: table
+    name: Overdue
+    filters:
+      and:
+        - 'due <= today()'
+    order:
+      - file.name
+      - due
+      - formula.days_overdue
+      - formula.days_since_review
+      - interval_days
+    sort:
+      - property: due
+        direction: ASC
+  - type: table
+    name: Due this week
+    filters:
+      and:
+        - 'due <= today() + "7d"'
+    order:
+      - file.name
+      - due
+      - formula.days_since_review
+      - interval_days
+    sort:
+      - property: due
+        direction: ASC
+  - type: table
+    name: All scheduled
+    order:
+      - file.name
+      - last_reviewed
+      - formula.days_since_review
+      - interval_days
+      - due
+    sort:
+      - property: last_reviewed
+        direction: ASC

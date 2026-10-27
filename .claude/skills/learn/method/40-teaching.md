@@ -59,7 +59,7 @@ Predictions deliberately violate the first two principles: they are about the un
 The vault is the persistent record; write to it continuously, never only at the end (formats in CLAUDE.md):
 
 - **After every exchange** (each answered question), append it to the session note: the question, their answer, their thinking **verbatim** (dictation noise and all), the verdict, and a one-line note on what it revealed.
-- **When a check confirms a step landed**, write or update the claim note(s) for what was established, in `graph/`: the claim in one or two plain sentences, its "Because:" links to the premise claims it was derived from, and a link to this session. Before creating a claim, search `graph/` for an existing note with the same claim — update it (add this session) instead of duplicating. Unconditional truths have no "Because:" list (or link to deeper claims if they exist).
+- **When a check confirms a step landed**, write or update the claim note(s) for what was established, in `graph/`: the claim in one or two plain sentences, its "Because:" links to the premise claims it was derived from, and a link to this session. Then put each newly established claim on the review schedule: `python3 .claude/skills/review/scripts/schedule.py enroll <slug> [<slug> ...]` (already-enrolled claims are left alone). Before creating a claim, search `graph/` for an existing note with the same claim — update it (add this session) instead of duplicating. Unconditional truths have no "Because:" list (or link to deeper claims if they exist).
 - **Misconceptions found and repaired** go in the session note's Misconceptions section.
 - Do the writing silently (no narration of file edits) and in the same turn as your reply.
 

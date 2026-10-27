@@ -1,0 +1,10 @@
+{
+  "types": {
+    "due": "date",
+    "last_reviewed": "date",
+    "interval_days": "number",
+    "reviews": "multitext",
+    "sessions": "multitext",
+    "sources": "multitext"
+  }
+}

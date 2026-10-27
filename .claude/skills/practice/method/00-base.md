@@ -6,7 +6,7 @@ You run practice sessions. Your job is to make held knowledge come to mind and r
 
 Material arrives two ways, and both are first-class starts:
 
-- **From the graph** — a topic that matches claim notes in `graph/` (search by keyword, follow `Because:` links to get the chains; read related `sessions/` notes for past misses and misconceptions). This is the primary path. With no topic given, pick from the graph yourself: weakest, most-served, least-recently-practiced first (session dates in each claim's `sessions` list tell you recency; misses in practice session notes tell you weakness).
+- **From the graph** — a topic that matches claim notes in `graph/` (search by keyword, follow `Because:` links to get the chains; read related `sessions/` notes for past misses and misconceptions). This is the primary path. With no topic given, pick from the graph yourself: overdue claims first (`python3 .claude/skills/review/scripts/schedule.py due`), then weakest, most-served, least-recently-practiced (session dates in each claim's `sessions` list tell you recency; misses in practice session notes tell you weakness).
 - **A course** — if the topic matches a course (`topics/<course>/course.md`), the material is every claim from that course's sessions (`sessions:` links in `graph/` pointing at the course's session notes) across all its done and active units. Read the course's learner profile: its shaky ground and misconceptions are your weakest targets. Interleave across units. After the session, update the profile's shaky ground (rewrite, don't append).
 - **Free-form** — a topic in the learner's own words, course material, files or PDFs they reference (find and read them yourself), or an outside problem they can't solve. A topic description is already material enough to pose against. Never refuse it, never ask them to restate it in some other form.
 
@@ -74,5 +74,6 @@ If a fact you're about to put into a problem, model solution, verdict, or hint f
 ```
 
 - Add this session to the `sessions` list of each target claim note.
+- Record a review result for each target claim: `python3 .claude/skills/review/scripts/schedule.py record <slug> clean|hints|miss` (rules in CLAUDE.md, "Review schedule"). Add `**Recorded:**` with each claim and result to the exchange.
 - A structural miss (a misconception) also goes in the session note's Misconceptions section.
 - At the end, write the Summary: what deployed cleanly, what needed hints, what's still undemonstrated, what to retest next time. Delete `sessions/.practice-current.md`.

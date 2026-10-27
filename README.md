@@ -12,6 +12,7 @@ The teaching method is adapted from [LearnHarness](https://github.com/amosblomqv
 2. **Plan.** It writes a dependency map from where you are to your goal (`topics/<topic>/plan.md`) and shows it to you before teaching. The plan changes when your understanding turns out different from what it assumed.
 3. **Teach.** Each step builds on something you already hold. You predict, get the explanation, then answer a check question. Confusions are fixed before anything is built on them. Diagrams, precise figures and interactive demos (including 3D) are made whenever they help.
 4. **Practice.** Separate sessions pose varied problems where the right idea has to come to mind without being named. Hints are given one small step at a time.
+5. **Review.** Every claim you've been taught is put on a spaced-review schedule. Each time you recall it cleanly the gap before its next review grows (1 → 3 → 7 → 16 → 37 days …); needing hints keeps the gap; forgetting it resets it to a day. `/review` works through whatever is due.
 
 ### Think out loud
 
@@ -56,6 +57,7 @@ The first session asks what you're after, checks what you know across the subjec
 | `/learn <goal>` | Measure, plan and teach toward a goal. Run it again with the same goal to continue. |
 | `/course <subject>` | Learn a whole subject over many sessions: a roadmap of units, a warm-up on earlier material at the start of each session, and a running profile of how you reason. Run it again to continue where you left off. |
 | `/practice [topic]` | Practice problems drawn from what you've learned. With no topic, it picks what's weakest or least recently practiced. |
+| `/review [time] [course]` | Spaced review of older material: short problems on whatever is due, most overdue first. 20 minutes unless you say otherwise (`/review 30m`). |
 | `/import <path>` | Turn existing notes, documents or PDFs into claim notes in your graph. |
 
 ## What gets saved
@@ -85,6 +87,8 @@ Because:
 - [[secant-slopes-approach-tangent-slope]]
 ```
 
+Taught claims also get review fields (`reviews`, `last_reviewed`, `interval_days`, `due`). Open `review.base` in Obsidian to see what's overdue, what's due this week, and how long it's been since you reviewed each claim.
+
 The graph stores ideas and how they connect, not ratings of your ability. It's all plain markdown you can read, edit, and keep in git.
 
 ## Changing how it teaches
@@ -94,6 +98,7 @@ The whole method is readable markdown:
 - `.claude/skills/learn/method/` — measuring, the two teaching principles, planning, the teaching cycle, question craft, research and visuals
 - `.claude/skills/practice/method/` — the practice method and its mechanics
 - `.claude/skills/course/method/` — roadmaps, warm-ups and the learner profile for courses
+- `.claude/skills/review/` — the review session and `scripts/schedule.py`, the spaced-review scheduler
 - `.claude/agents/` — the background helpers (researcher, figure maker, demo builder, importer)
 - `CLAUDE.md` — note formats and vault rules
 
@@ -110,6 +115,10 @@ git merge upstream/main --allow-unrelated-histories   # first time only needs th
 ```
 
 Your notes in `graph/`, `sessions/`, `topics/`, `demos/` and `assets/` don't conflict with upstream changes; edits you made to the method files might.
+
+## Requirements for review
+
+The review scheduler needs `python3` (preinstalled on most Macs and Linux; on Windows install it from python.org). The `review.base` overview needs Obsidian 1.9 or later (Bases).
 
 ## Optional extras
 

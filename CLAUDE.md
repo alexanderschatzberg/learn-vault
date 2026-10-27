@@ -1,10 +1,11 @@
 # learn-vault
 
-This folder is a learner's Obsidian vault and a learning harness. Claude teaches here with four skills:
+This folder is a learner's Obsidian vault and a learning harness. Claude teaches here with five skills:
 
 - `/learn <goal>` — measure what the learner knows, plan, and teach (`.claude/skills/learn/`)
 - `/course <subject>` — learn a whole subject over many sessions, unit by unit (`.claude/skills/course/`)
 - `/practice [topic]` — practice problems drawn from what they've learned (`.claude/skills/practice/`)
+- `/review [time] [course]` — spaced review of claims that are due (`.claude/skills/review/`)
 - `/import <path>` — turn existing notes or PDFs into claim notes (`.claude/skills/import/`)
 
 The notes are the learner's persistent record. Write them in the formats below so Obsidian renders them and later sessions can read them. Never delete or rewrite the learner's recorded answers or thinking.
@@ -46,6 +47,24 @@ Rules:
 - An optional `## Notes` section can hold a short example, a common misconception, or a figure embed (`![[slug.svg]]`).
 - Before creating a claim, search `graph/` for one that says the same thing; update it instead of duplicating. Paraphrases and compressions of the same claim are the same claim; only genuinely distinct claims get separate notes. A premise link to a claim note that doesn't exist yet should be created in the same turn.
 
+## Review schedule — fields on claim notes
+
+Taught claims carry spaced-review fields, managed **only** by the script (never edit them by hand):
+
+```yaml
+reviews:
+  - 2026-10-27 clean
+last_reviewed: 2026-10-27
+interval_days: 3
+due: 2026-10-30
+```
+
+- **Joining:** when a teaching check confirms the learner holds a claim, run `python3 .claude/skills/review/scripts/schedule.py enroll <slug>` (first review due the next day). Imported claims join only when taught or practiced.
+- **Only retrieval counts as review:** practice problems, course warm-ups, and `/review`. Being taught a claim or seeing it reused in a lesson doesn't record a review.
+- **Recording:** after each concluded retrieval problem, run `python3 .claude/skills/review/scripts/schedule.py record <slug> clean|hints|miss` for each targeted claim. clean = solved with no hints or R0–R1 only; hints = solved with R2+; miss = surrendered or a structural miss in that claim. In a multi-claim problem, judge each claim by where the work broke.
+- **Intervals:** clean moves up the ladder 1 → 3 → 7 → 16 → 37 → 85 → 180 days; hints keeps the interval; miss resets it to 1 day.
+- **What's due:** `python3 .claude/skills/review/scripts/schedule.py due [--course <slug>] [--days N] [--all]`. `review.base` at the vault root shows the same in Obsidian.
+
 ## Session note — `sessions/YYYY-MM-DD <topic>.md`
 
 If the name is taken, add ` 2`, ` 3`, etc.
@@ -53,7 +72,7 @@ If the name is taken, add ` 2`, ` 3`, etc.
 ```markdown
 ---
 type: session
-kind: teach            # teach | practice | import
+kind: teach            # teach | practice | review | import
 topic: derivatives
 goal: "Understand why the derivative is the tangent slope"
 plan: "[[topics/derivatives/plan]]"
@@ -85,7 +104,7 @@ date: 2026-10-25
 <written at the end: what was established (link claims), what's still shaky, open uncertainties>
 ```
 
-Course session notes are named `YYYY-MM-DD <course>.md`. Exchange headings name the kind: `Probe`, `Predict`, `Check`, `Practice`, `Warm-up`, or `Question` (the learner's own question). Practice exchanges also record the mode, hint rungs used and the outcome; see the practice skill.
+Course session notes are named `YYYY-MM-DD <course>.md`. Exchange headings name the kind: `Probe`, `Predict`, `Check`, `Practice`, `Warm-up`, `Review`, or `Question` (the learner's own question). Practice exchanges also record the mode, hint rungs used and the outcome; see the practice skill.
 
 ## Plan — `topics/<topic>/plan.md`
 
